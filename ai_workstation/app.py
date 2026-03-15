@@ -42,6 +42,8 @@ def is_image_request(text: str) -> bool:
     t = text.strip().lower()
     triggers = [
         "/image ",
+        "Bild",
+        "zeichne",
         "generate an image",
         "create an image",
         "make an image",
@@ -51,7 +53,16 @@ def is_image_request(text: str) -> bool:
         "create image",
         "generate image",
     ]
-    return any(x in t for x in triggers)
+    # detect image keywords
+    if any(word in t for word in triggers):
+        return True
+
+    # detect common typos
+    typo_triggers = ["img", "imge", "imag"]
+    if any(word in t for word in typo_triggers):
+        return True
+
+    return False
 
 def extract_image_prompt(text: str) -> str:
     t = text.strip()
